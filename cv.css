@@ -1,0 +1,65 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #9dcf53;
+}
+
+h1 {
+    text-align: center;
+    color: #fff;
+}
+
+#DatosP {
+    display: grid;
+    /* Divide en dos columnas. Ajusta los tamaños según lo que prefieras, por ejemplo: 2fr 1fr */
+    grid-template-columns: 1fr 1fr; 
+    align-items: center; /* Centra el contenido verticalmente */
+    gap: 20px; /* Añade un espacio agradable entre el texto y la imagen */
+    max-width: 1000px; /* Opcional: limita el ancho máximo para que no se estire demasiado */
+    margin: 20px auto; /* Opcional: centra la sección en la página */
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+.fila-dato {
+    display: flex;
+    flex-direction: row; /* Este es el valor por defecto, alinea de izquierda a derecha */
+    align-items: baseline; /* Mantiene la base de las letras alineada, vital si h3 y p tienen distintos tamaños */
+    gap: 10px; /* Crea un espacio limpio entre "Nombre :" y "Carlos Daniel" */
+}
+
+/* Es una excelente práctica reiniciar los márgenes para tener un control total del diseño */
+.fila-dato h3, 
+.fila-dato p {
+    margin: 0;
+}
+/* =========================================
+   MEDIA QUERIES (Adaptación para Móviles)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* Todo el código aquí adentro SOLO se ejecuta si la pantalla mide 768px o menos */
+    
+    #DatosP {
+        /* Cambiamos la cuadrícula de 2 a 1 sola columna */
+        grid-template-columns: 1fr; 
+        
+        /* Reducimos el espacio interior porque las pantallas pequeñas no pueden desperdiciar espacio */
+        padding: 20px; 
+        
+        /* Reducimos el margen exterior */
+        margin: 20px 10px; 
+    }
+
+    /* Ajustamos el comportamiento de la imagen dentro de la tarjeta */
+    #DatosP img {
+        width: 100%; /* La imagen ocupará el 100% del ancho de su contenedor */
+        max-width: 250px; /* Pero nunca será más grande que 250px para no verse gigante */
+        margin: 0 auto; /* La centramos horizontalmente */
+        display: block; /* Necesario para que el margin auto funcione en la imagen */
+    }
+}
